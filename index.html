@@ -78,6 +78,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #picIn{display:inline-block;cursor:pointer;padding:0 .1em}
 #txt{font-size:clamp(68px,20vw,130px);font-weight:700;line-height:1;color:var(--word);letter-spacing:.03em;padding:4px 10px;border-radius:20px}
 #txt span{display:inline-block;transition:color .15s,transform .15s}
+#txt.sen{font-size:clamp(34px,9.5vw,58px);line-height:1.25;letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .3em;padding:4px}
+#txt.sen span{padding:0 .08em;border-radius:12px}
+#txt.sen span.lit{background:light-dark(#ffe58a,#4a4370)}
+#card.senc #pic{font-size:clamp(80px,22vw,130px);letter-spacing:.05em}
+/* خلفية شاشة الكلمة المتحركة */
+#word{overflow:hidden}
+#word > *:not(.wbg):not(.corner){position:relative;z-index:1}
+.wbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.42;animation:blobm var(--d) ease-in-out infinite alternate}
+@keyframes blobm{to{transform:translate(var(--x),var(--y)) scale(1.25)}}
+.fl{position:absolute;bottom:-80px;line-height:1;animation:flup var(--d) linear infinite;opacity:var(--o)}
+.fl i{display:inline-block;font-style:normal;animation:sway 2.6s ease-in-out infinite}
+@keyframes flup{to{transform:translateY(calc(-100vh - 120px))}}
+.tw{position:absolute;font-size:18px;color:#fff;text-shadow:0 0 8px #fff;animation:twk 2.2s ease-in-out infinite}
+#txt:not(.sen) span{animation:letter 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * .12s)}
+#txt span.lit{animation:none}
+.card{animation:cardin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cardin{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.modes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.big.mode2{background:#4d96ff;box-shadow:0 8px 0 #2d6fd0}
+.big.mode2:active{box-shadow:0 2px 0 #2d6fd0}
 #txt span.lit{color:var(--coral);transform:translateY(-10%) scale(1.12)}
 #sent{font-size:clamp(20px,5vw,26px);color:var(--soft);text-align:center}
 #sent b{color:var(--coral)}
@@ -97,6 +118,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #heard{min-height:1.4em;color:var(--soft);font-size:18px}
 .parent{color:var(--soft);font-size:15px;text-decoration:underline;padding:8px}
 .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:80vw}
+.prog{width:min(260px,55vw);height:14px;border-radius:7px;background:rgba(255,255,255,.55);overflow:hidden;align-self:center}
+.prog b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#ff5a5f,#ffd93d,#6bcb77,#4d96ff);transition:width .4s}
+.pn{font-weight:700;font-size:16px;align-self:center}
 .dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.15)}
 .dots i.done{background:var(--teal)}.dots i.now{background:var(--coral)}
 .hide{display:none!important}
@@ -282,11 +306,12 @@ details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
     <div class="mascot" id="mascot" role="button" aria-label="Bunny">🐰</div>
     <h1 class="hello" id="hello"></h1>
     <div class="stars" id="homeStars">⭐ 0</div>
-    <button class="big" id="start">Let's play! ▶</button>
+    <div class="modes"><button class="big" id="start">Words 🔤</button><button class="big mode2" id="startS">Sentences 📖</button></div>
   </div>
 </section>
 
 <section id="word" class="screen">
+  <div class="wbg" id="wbg"></div>
   <button class="corner home-btn" data-home aria-label="Home">🏠</button>
   <div class="dots" id="dots"></div>
   <div class="card" id="card">
@@ -364,8 +389,41 @@ const WORDS = [
   {w:'look',   pic:'🔍',   s:'Look at me!',          a:'wiggle', alt:['luke','book','lock']},
   {w:'play',   pic:'⚽',   s:"Let's play!",          a:'spin',   alt:['plays','pray','clay','blay']},
   {w:'mom',    pic:'👩',   s:'I love my mom.',       a:'pulse',  alt:['mum','mam','mama','mommy','mon']},
-  {w:'dad',    pic:'👨',   s:'I love my dad.',       a:'pulse',  alt:['dada','daddy','dat','that']}
+  {w:'dad',    pic:'👨',   s:'I love my dad.',       a:'pulse',  alt:['dada','daddy','dat','that']},
+  {w:'can',    pic:'💪',   s:'I can do it!',         a:'pulse',  alt:['ken','kin','cane','khan','tan']},
+  {w:'cat',    pic:'🐱',   s:'I see a cat.',         a:'wiggle', alt:['kat','cut','pat','that','kit']},
+  {w:'car',    pic:'🚗',   s:'The car can go.',      a:'drive',  alt:['card','far','core','ka','tar']},
+  {w:'boy',    pic:'👦',   s:'The boy can run.',     a:'bounce', alt:['boi','buoy','toy','bowie','poy']},
+  {w:'girl',   pic:'👧',   s:'The girl can jump.',   a:'bounce', alt:['gurl','gal','curl','goal','grill']},
+  {w:'dog',    pic:'🐶',   s:'I see a dog.',         a:'wiggle', alt:['dug','doug','dogs','dock','talk']},
+  {w:'bird',   pic:'🐦',   s:'The bird can go up.',  a:'rise',   alt:['bert','burt','bud','word','third']},
+  {w:'duck',   pic:'🦆',   s:'I see a duck.',        a:'bounce', alt:['dock','dark','tuck','doc','ducks']},
+  {w:'cow',    pic:'🐮',   s:'The cow is big.',      a:'grow',   alt:['cao','how','kow','now','cows']},
+  {w:'pig',    pic:'🐷',   s:'The pig is little.',   a:'shrink', alt:['big','peg','pick','pink','pigs']},
+  {w:'lion',   pic:'🦁',   s:'The lion is big.',     a:'grow',   alt:['lyon','line','ryan','lions','leon']},
+  {w:'fish',   pic:'🐟',   s:'The fish is blue.',    a:'drive',  alt:['fis','fishy','wish','fresh','fit']},
+  {w:'bee',    pic:'🐝',   s:'I see a bee.',         a:'spin',   alt:['b','be','bea','pee','me']}
 ];
+// ===== الجمل البسيطة (بعد الكلمات) =====
+const SENTENCES = [
+  {w:'I can see.',             pic:'🙋‍♀️👀'},
+  {w:'I see a cat.',           pic:'👀🐱'},
+  {w:'I can see a dog.',       pic:'👀🐶'},
+  {w:'I see a big car.',       pic:'🚗'},
+  {w:'The boy can run.',       pic:'👦🏃'},
+  {w:'The girl can jump.',     pic:'👧🐸'},
+  {w:'I see a little bird.',   pic:'🐦'},
+  {w:'The cat can see me.',    pic:'🐱👀'},
+  {w:'I can see mom and dad.', pic:'👩👨'},
+  {w:'Look at the big lion.',  pic:'🔍🦁'},
+  {w:'The fish is blue.',      pic:'🐟💙'},
+  {w:'The pig is little.',     pic:'🐷'},
+  {w:'I see a red car.',       pic:'🚗❤️'},
+  {w:'The duck can go.',       pic:'🦆'},
+  {w:'I can play.',            pic:'⚽🙋‍♀️'},
+  {w:'The cow can see me.',    pic:'🐮👀'}
+];
+let mode = 'words';
 const ANIMS = ['bounce','rise','fall','grow','shrink','drive','wiggle','pulse','spin'];
 const GAME_SECONDS = 20;
 const KID = 'Dyala', KID_SAY = 'Dee-yah-la';   // الاسم المكتوب، والاسم زي ما بيتنطق
@@ -560,7 +618,42 @@ function lightLetters(ms){
     sp[i].classList.add('lit');
   }, step);
 }
+// خلفية متحركة: دواير ملونة + نسخ صغيرة من الصورة طايرة + نجوم بتلمع
+function wordBg(item){
+  const bg = $('wbg'), seg = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(item.pic)].map(x => x.segment) : [item.pic];
+  const extra = ['✨','⭐','💖','🌈','🫧','🌟'];
+  let h = '';
+  for (let i = 0; i < 6; i++){
+    const sz = 120 + Math.random()*180;
+    h += `<div class="blob" style="left:${Math.random()*90 - 10}%;top:${Math.random()*90 - 10}%;width:${sz}px;height:${sz}px;background:${RAINBOW[i % RAINBOW.length]};--d:${6 + Math.random()*6}s;--x:${(Math.random()*120 - 60)|0}px;--y:${(Math.random()*120 - 60)|0}px"></div>`;
+  }
+  for (let i = 0; i < 14; i++){
+    const e = i % 2 ? pick(seg) : pick(extra);
+    h += `<div class="fl" style="left:${Math.random()*95}%;font-size:${26 + Math.random()*30}px;--d:${9 + Math.random()*9}s;--o:${(.45 + Math.random()*.4).toFixed(2)};animation-delay:${-Math.random()*16}s"><i style="animation-delay:${-Math.random()*2}s">${esc(e)}</i></div>`;
+  }
+  for (let i = 0; i < 12; i++) h += `<div class="tw" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*2}s">✦</div>`;
+  bg.innerHTML = h;
+}
+// قراءة الجملة: كلمة كلمة ببطء مع تنوير الكلمة، أو الجملة كلها
+async function readSentence(wordByWord){
+  const me = cur, sp = [...$('txt').children];
+  if (wordByWord){
+    for (let i = 0; i < sp.length; i++){
+      if (cur !== me) return;
+      sp.forEach(s => s.classList.remove('lit')); sp[i].classList.add('lit');
+      await say(sp[i].textContent.replace(/[^A-Za-z']/g, '') + '.', 'w');
+      await wait(250);
+    }
+    sp.forEach(s => s.classList.remove('lit'));
+  } else {
+    clearInterval(litT); let i = 0; sp.forEach(s => s.classList.remove('lit')); sp[0].classList.add('lit');
+    litT = setInterval(() => { sp.forEach(s => s.classList.remove('lit')); i++; if (i >= sp.length){ clearInterval(litT); return } sp[i].classList.add('lit'); }, 520);
+    await say(cur.w, 's');
+    clearInterval(litT); sp.forEach(s => s.classList.remove('lit'));
+  }
+}
 async function sayWord(slow){
+  if (cur && cur.sen) return readSentence(!!slow);
   lightLetters((slow ? 1400 : 900) + cur.w.length * 60);
   return slow ? sayVerySlow(cur.w + '.') : say(cur.w + '.', 'w');
 }
@@ -573,7 +666,16 @@ function lev(a, b){
     m[i][j] = Math.min(m[i-1][j]+1, m[i][j-1]+1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
   return m[a.length][b.length];
 }
+const ALL_ALTS = () => { const m = {}; WORDS.forEach(x => m[x.w.toLowerCase()] = x.alt || []); return m; };
+function sentenceMatch(text, item){
+  const alts = ALL_ALTS();
+  const want = item.w.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const got = text.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const hit = want.filter(w => got.some(g => g === w || (alts[w] || []).includes(g) || (w === 'a' && (g === 'uh' || g === 'the')) || (w.length >= 4 && lev(g, w) <= 1))).length;
+  return hit >= Math.max(1, Math.ceil(want.length * .6));
+}
 function matches(text, item){
+  if (item.sen) return sentenceMatch(text, item);
   const target = item.w.toLowerCase();
   const ok = [target, ...(item.alt || [])];
   const toks = text.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
@@ -583,8 +685,8 @@ function matches(text, item){
 
 // ===== شاشة الكلمة =====
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]] } return a; }
-function newDeck(){ deck = shuffle(activeWords()); idx = 0; }
-function dots(){ $('dots').innerHTML = deck.length > 30 ? '' : deck.map((_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'now' : ''}"></i>`).join(''); }
+function newDeck(){ deck = mode === 'sentences' ? shuffle(SENTENCES.map(x => ({...x, sen:true, a:'bounce'}))) : shuffle(activeWords()); idx = 0; }
+function dots(){ $('dots').innerHTML = `<div class="prog"><b style="width:${Math.round((idx + 1) / deck.length * 100)}%"></b></div><span class="pn">${mode === 'sentences' ? '📖' : '🔤'} ${idx + 1} / ${deck.length}</span>`; }
 function sentHTML(item){
   const s = esc(item.s || ''), w = item.w.replace(/[^\w'-]/g, '');
   return w ? s.replace(new RegExp('(^|[^A-Za-z])(' + w + ')(?=[^A-Za-z]|$)', 'i'), '$1<b>$2</b>') : s;
@@ -599,6 +701,8 @@ function setStep(s){
 }
 
 function openWord(){
+  // خلصت الكلمات؟ ندخل على الجمل
+  if (deck.length && idx >= deck.length && mode === 'words'){ mode = 'sentences'; newDeck(); say('Great job, ' + KID_SAY + '! Now, sentences!', 'fast'); }
   if (!deck.length || idx >= deck.length) newDeck();
   if (!deck.length){ show('home'); return }
   stopVoice();
@@ -606,13 +710,27 @@ function openWord(){
   const pi = $('picIn');
   pi.className = 'a-' + (cur.a || 'bounce');
   pi.textContent = cur.pic;
-  $('txt').innerHTML = [...cur.w].map(c => `<span>${esc(c)}</span>`).join('');
-  $('sent').innerHTML = sentHTML(cur);
+  $('card').classList.toggle('senc', !!cur.sen);
+  $('txt').classList.toggle('sen', !!cur.sen);
+  $('txt').innerHTML = cur.sen ? cur.w.split(' ').map((w, i) => `<span data-i="${i}">${esc(w)}</span>`).join('') : [...cur.w].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('');
+  wordBg(cur);
+  const cd = $('card'); cd.style.animation = 'none'; void cd.offsetWidth; cd.style.animation = '';
+  $('sent').innerHTML = cur.sen ? '' : sentHTML(cur);
   $('heard').textContent = '';
   setStep('learn');
+  $('tapHint').textContent = cur.sen ? '👆 tap a word' : '👆 tap me';
   $('msg').textContent = 'Listen…';
   dots(); show('word');
   const me = cur;
+  if (cur.sen){
+    setTimeout(async () => {
+      await readSentence(true); if (cur !== me || step !== 'learn') return;
+      await wait(700); if (cur !== me || step !== 'learn') return;
+      await readSentence(false); if (cur !== me || step !== 'learn') return;
+      $('msg').textContent = 'Tap the words! Then ➜';
+    }, 350);
+    return;
+  }
   setTimeout(async () => {
     await sayWord(); if (cur !== me || step !== 'learn') return;
     await wait(700); if (cur !== me || step !== 'learn') return;
@@ -642,11 +760,24 @@ function act(){
   act.t = setTimeout(() => { pi.className = 'a-' + (cur.a || 'bounce') }, 1900);
 }
 $('picIn').addEventListener('click', act);
-$('txt').addEventListener('click', () => { if (step !== 'find') { stopVoice(); sayWord(true) } });
+$('txt').addEventListener('click', e => {
+  if (step === 'find') return;
+  stopVoice();
+  const sp = e.target.closest('#txt span');
+  if (cur && cur.sen){
+    if (!sp) return;
+    [...$('txt').children].forEach(s => s.classList.toggle('lit', s === sp));
+    beep(880, .08, 'triangle');
+    say(sp.textContent.replace(/[^A-Za-z']/g, '') + '.', 'w').then(() => sp.classList.remove('lit'));
+    return;
+  }
+  sayWord(true);
+});
 
 // خطوة: لاقي الصورة الصح
 function startFind(){
   stopVoice();
+  if (cur.sen){ startSay(); return }
   const others = shuffle(allWords().filter(x => keyOf(x.w) !== keyOf(cur.w) && x.pic !== cur.pic)).slice(0, 2);
   if (others.length < 2){ startSay(); return }
   const opts = shuffle([cur, ...others]);
@@ -672,7 +803,7 @@ function startSay(){
   setStep('say');
   const pi = $('picIn'); pi.className = 'a-' + (cur.a || 'bounce');
   $('msg').textContent = dict ? 'Your turn! Tap 🎤 and say it' : 'Your turn! Say it out loud';
-  say('Your turn! Say.', 's').then(() => step === 'say' && sayWord());
+  say(cur.sen ? 'Your turn! Read it with me.' : 'Your turn! Say.', 's').then(() => step === 'say' && sayWord(cur.sen));
 }
 
 function listen(){
@@ -686,7 +817,7 @@ function listen(){
     $('msg').textContent = 'Say it out loud!';
     if (e && e.code === 'not_granted'){ dict = null; $('mic').classList.add('hide') }
   });
-  setTimeout(() => { if (listening) dict.stop().catch(()=>{}) }, 5000);
+  setTimeout(() => { if (listening) dict.stop().catch(()=>{}) }, cur && cur.sen ? 8000 : 5000);
 }
 function heard(text){
   if (!cur || step !== 'say') return;
@@ -1057,7 +1188,8 @@ Answer with only a JSON array of these objects, in the same order.`;
 $('resetStars').addEventListener('click', () => { stars = 0; store.set('stars', 0); updStars(); });
 
 // ===== الأزرار =====
-$('start').addEventListener('click', () => { beep(660,.1); newDeck(); openWord(); });
+$('start').addEventListener('click', () => { beep(660,.1); mode = 'words'; newDeck(); openWord(); });
+$('startS').addEventListener('click', () => { beep(660,.1); mode = 'sentences'; newDeck(); openWord(); });
 // الدخلة
 let greeted = false;
 function greet(){
