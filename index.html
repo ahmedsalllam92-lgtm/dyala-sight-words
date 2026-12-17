@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="A sight words game for young children. Each word shows a big animated picture the child can tap to make it act out the word, a find-the-picture step, slow clear pronunciation, then the child says the word into the microphone; a correct answer unlocks a 20-second tap game like popping balloons or catching stars. Parents type new words and Claude makes the picture, sentence and movement. Similar to early reading flashcards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@500;600;700&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffcf3a,#1d1a2e);--card:light-dark(#fffaf0,#2c2843);--ink:light-dark(#2b2340,#fff6dc);--word:light-dark(#2b2340,#ffcf3a);--teal:#1f9e89;--coral:#ff5a5f;--soft:light-dark(#6b6280,#b9b2cf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @keyframes letter{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-18%) rotate(-6deg)}50%{transform:translateY(0)}}
 .mascot{font-size:clamp(90px,24vw,150px);line-height:1;z-index:1;animation:hop 1.4s ease-in-out infinite;cursor:pointer}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-26%) scale(.95,1.05)}55%{transform:translateY(0) scale(1.08,.92)}}
-.wave{display:inline-block;transform-origin:70% 80%;animation:wavehand 1s ease-in-out infinite}
+.hand{display:inline-block;transform-origin:70% 80%;animation:wavehand 1s ease-in-out infinite}
 @keyframes wavehand{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}75%{transform:rotate(-12deg)}}
 #home .z{z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px}
 #home .stars{background:rgba(255,255,255,.75);color:#2b2340;padding:4px 18px;border-radius:999px}
@@ -367,6 +367,120 @@ select option{color:#222}
 #list li.off span,#list li.off .e{opacity:.35}
 details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
 @media (prefers-reduced-motion:reduce){*{animation-duration:3s!important}}
+/* ================= إعادة التصميم: طابع ألعاب أطفال ================= */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffd23f;--card:#ffffff;--ink:#2d2150;--word:#2d2150;--soft:#7a6f99;--teal:#20c39a;--coral:#ff5d8f}
+body{color:#2d2150}
+.disp,.hello,.big,.mtitle,#ghint,.lvt,.band,#msg,.stars,#end .n,#end div,.lvn,#intro b{font-family:'Baloo 2',Fredoka,system-ui,sans-serif}
+/* أزرار حلوى */
+.big{position:relative;overflow:hidden;font-weight:800;letter-spacing:.01em;padding:12px 46px 14px;border-radius:999px;background:linear-gradient(#ff86ad,#ff4f86);box-shadow:0 9px 0 #d23a6c,0 16px 24px rgba(210,58,108,.35);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.big::after{content:"";position:absolute;left:12%;right:12%;top:6px;height:38%;border-radius:999px;background:rgba(255,255,255,.35);pointer-events:none}
+.big::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.big:active{transform:translateY(7px);box-shadow:0 2px 0 #d23a6c,0 6px 12px rgba(210,58,108,.3)}
+.big.teal{background:linear-gradient(#5ee6bf,#1fbf93);box-shadow:0 9px 0 #12936f,0 16px 24px rgba(18,147,111,.3)}
+.big.teal:active{box-shadow:0 2px 0 #12936f}
+.corner{width:56px;height:56px;top:14px;background:linear-gradient(#fff,#eef3ff);box-shadow:0 6px 0 rgba(45,33,80,.18);color:#4d5bd6;display:flex;align-items:center;justify-content:center;font-size:0}
+.corner svg{width:28px;height:28px}
+.round{position:relative;width:clamp(66px,18vw,82px);height:clamp(66px,18vw,82px);background:linear-gradient(#fff,#f1f4ff);box-shadow:0 7px 0 rgba(45,33,80,.16),0 12px 18px rgba(45,33,80,.12);display:flex;align-items:center;justify-content:center;font-size:36px;transition:transform .1s}
+.round:active{transform:translateY(5px)}
+.round svg{width:44%;height:44%}
+.round::after{content:"";position:absolute;left:20%;right:20%;top:8%;height:30%;border-radius:999px;background:rgba(255,255,255,.7);pointer-events:none}
+#hear{color:#3f8cff}#skip{color:#9a6bff}
+.round.go{background:linear-gradient(#5ee6bf,#1fbf93);color:#fff;box-shadow:0 7px 0 #12936f,0 12px 18px rgba(18,147,111,.3);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(6px)}90%{transform:translateX(-2px)}}
+.round.go::after,.round.mic::after{background:rgba(255,255,255,.3)}
+.mic{width:clamp(96px,27vw,112px)!important;height:clamp(96px,27vw,112px)!important;background:linear-gradient(#ff86ad,#ff4f86)!important;color:#fff;box-shadow:0 8px 0 #d23a6c,0 0 0 0 rgba(255,79,134,.5)!important;animation:micpulse 1.8s ease-out infinite}
+@keyframes micpulse{0%{box-shadow:0 8px 0 #d23a6c,0 0 0 0 rgba(255,79,134,.45)}70%{box-shadow:0 8px 0 #d23a6c,0 0 0 22px rgba(255,79,134,0)}100%{box-shadow:0 8px 0 #d23a6c,0 0 0 0 rgba(255,79,134,0)}}
+.mic.live{background:linear-gradient(#5ee6bf,#1fbf93)!important;box-shadow:0 8px 0 #12936f!important}
+/* الأرنب */
+.bunny{display:block;overflow:visible}
+.bunny *{transform-box:view-box}
+.b-earL{transform-origin:76px 112px;animation:earL 3.4s ease-in-out infinite}
+.b-earR{transform-origin:124px 112px;animation:earR 3.4s ease-in-out infinite}
+@keyframes earL{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes earR{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+.b-eyes{transform-origin:100px 136px;animation:blinkE 4.2s infinite}
+@keyframes blinkE{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.b-paw{transform-origin:150px 196px}
+.bunny.waving .b-paw{animation:wavep .9s ease-in-out infinite}
+@keyframes wavep{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg) translate(4px,-14px)}}
+.b-all{transform-origin:100px 220px}
+.bunny.happy .b-all{animation:bhappy .9s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes bhappy{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.1,.88)}55%{transform:translateY(-38px) scale(.95,1.06)}100%{transform:translateY(0)}}
+.bunny.think .b-all{transform:rotate(-8deg);transition:transform .3s}
+.bunny.sad .b-earL{animation:none;transform:rotate(-28deg)}.bunny.sad .b-earR{animation:none;transform:rotate(28deg)}
+#buddy{position:absolute;left:8px;bottom:6px;width:86px;z-index:2;pointer-events:none}
+/* خلفيات مرسومة */
+.sky{position:absolute;inset:0;background:linear-gradient(#5cc4ff 0%,#9adcff 45%,#d6f3ff 75%);pointer-events:none}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none}
+.cl{position:absolute;left:-180px;width:var(--w,150px);animation:drift var(--d,50s) linear infinite;pointer-events:none;filter:drop-shadow(0 6px 0 rgba(45,100,160,.12))}
+.sunwrap{position:absolute;top:-70px;inset-inline-end:-70px;width:260px;height:260px;pointer-events:none}
+.rays{position:absolute;inset:-40px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,150,.55) 0 10deg,transparent 10deg 24deg);animation:spin 40s linear infinite;-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.sunball{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff6b0,#ffd23f 55%,#ffb400);box-shadow:0 0 60px rgba(255,210,63,.8)}
+.hb{position:absolute;bottom:-160px;animation:gup linear infinite;pointer-events:none}
+.hb .balloon{width:58px;height:72px}
+/* الرئيسية */
+#home{background:#5cc4ff}
+#home .sun,#home .rainbow,#home .cloud,#home .hill,#home .floaty{display:none}
+#home .z{gap:6px;margin-bottom:6vh}
+#home .flowers{z-index:1;bottom:10px}
+.mascot{width:clamp(150px,40vw,210px);font-size:0;animation:hop 1.8s ease-in-out infinite}
+.hello{font-weight:800;font-size:clamp(58px,16vw,112px);text-shadow:4px 4px 0 #fff,-4px 4px 0 #fff,4px -4px 0 #fff,-4px -4px 0 #fff,0 5px 0 #fff,5px 0 0 #fff,0 -5px 0 #fff,-5px 0 0 #fff,0 12px 0 rgba(45,33,80,.22)}
+.hello .hand{text-shadow:none}
+.sub{font:800 clamp(17px,4.6vw,22px) 'Baloo 2',Fredoka,sans-serif;color:#7a4dff;background:#fff;padding:2px 18px;border-radius:99px;box-shadow:0 4px 0 rgba(45,33,80,.12);margin:4px 0 6px;z-index:1}
+#home .stars{background:#fff;color:#2d2150;box-shadow:0 5px 0 rgba(45,33,80,.15);padding:2px 18px;font-weight:800}
+#start{font-size:clamp(30px,8vw,44px);padding:14px 60px 16px}
+/* الدخلة */
+#intro{background:#ff6fa5;overflow:hidden}
+#intro::before{content:"";position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg,transparent 9deg 18deg);animation:spin 30s linear infinite}
+#intro .dot{background:rgba(255,255,255,.22)}
+#intro .gift{position:relative;filter:drop-shadow(0 14px 0 rgba(160,30,80,.25))}
+#intro b{position:relative;font-weight:800;font-size:clamp(34px,9vw,54px);text-shadow:0 4px 0 rgba(160,30,80,.35);animation:pulse 1.2s ease-in-out infinite}
+/* شاشة الكلمة */
+#word{background:#5cc4ff}
+#word .wbg .sky{z-index:0}
+.card{border-radius:40px;border:6px solid #fff;background:linear-gradient(#ffffff,#fff8ec);box-shadow:0 14px 0 rgba(45,33,80,.14),0 24px 40px rgba(45,33,80,.16);padding:18px 16px 22px}
+#pic{position:relative}
+#pic::before{content:"";position:absolute;left:50%;top:50%;width:1.25em;height:1.25em;margin:-.625em 0 0 -.625em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0 20%,var(--stage,#ffe58a) 70%);box-shadow:inset 0 -10px 0 rgba(0,0,0,.06);z-index:0}
+#picIn{position:relative;z-index:1;filter:drop-shadow(0 10px 0 rgba(45,33,80,.12))}
+#txt{color:#2d2150;font-weight:700;text-shadow:0 5px 0 rgba(45,33,80,.08)}
+#txt span.lit{color:#ff4f86}
+#sent{color:#7a6f99}
+#sent b{color:#ff4f86}
+#msg{color:#fff;font-weight:800;text-shadow:0 3px 0 rgba(45,33,80,.28);font-size:clamp(24px,6vw,32px)}
+#heard{color:#fff;text-shadow:0 1px 0 rgba(45,33,80,.3)}
+.parent{color:#fff;opacity:.9}
+.tap{color:#7a6f99;font-weight:600}
+.dots{background:#fff;padding:6px 14px;border-radius:999px;box-shadow:0 5px 0 rgba(45,33,80,.14)}
+.prog{background:#eceaf5;height:16px;border-radius:8px}
+.prog b{border-radius:8px;background:linear-gradient(90deg,#ff5d8f,#ffb020,#3ed6a5,#4d96ff)}
+.pn{color:#2d2150}
+#find button{background:linear-gradient(#fff,#fff3d6);border:5px solid #fff;box-shadow:0 7px 0 rgba(45,33,80,.14)}
+#find button.yes{background:linear-gradient(#7af0cd,#20c39a)}
+/* الألعاب */
+#game .top{padding-top:16px}
+#bar{height:22px;border-radius:11px;background:#fff;box-shadow:0 4px 0 rgba(45,33,80,.18);padding:4px}
+#bar i{border-radius:7px}
+#score{background:linear-gradient(#fff3a0,#ffd23f);color:#2d2150!important;font:800 26px 'Baloo 2',Fredoka,sans-serif;padding:0 14px;border-radius:999px;box-shadow:0 4px 0 #e0a800}
+#ghint{font-weight:800;background:#fff;box-shadow:0 5px 0 rgba(45,33,80,.16);padding:4px 22px}
+#end{background:rgba(255,255,255,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#end .n{font-weight:800;color:#ff4f86;text-shadow:0 6px 0 rgba(45,33,80,.12)}
+/* الخريطة */
+.mapin{background:linear-gradient(#5cc4ff 0,#a9e3ff 200px,#bff0a6 520px,#8fdc78 100%)}
+.band{font-weight:800;font-size:24px;padding:4px 30px 6px;border-radius:14px;background:linear-gradient(#ff86ad,#ff4f86);box-shadow:0 6px 0 #d23a6c}
+.band.b2{background:linear-gradient(#7db4ff,#3f8cff);box-shadow:0 6px 0 #2a64c9}
+.band.b3{background:linear-gradient(#c6a6ff,#9a6bff);box-shadow:0 6px 0 #7146d6}
+.node{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65) 0 14%,transparent 15%),var(--c);border:7px solid #fff;box-shadow:0 9px 0 rgba(45,33,80,.22),0 16px 22px rgba(45,33,80,.18)}
+.node.lock{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6) 0 14%,transparent 15%),#cfd3e6}
+.node .me{top:-88px;margin-left:-38px;width:76px;font-size:0;animation:hop 1.4s ease-in-out infinite}
+.lbl{font-family:'Baloo 2',Fredoka,sans-serif;font-weight:800;font-size:16px;box-shadow:0 3px 0 rgba(45,33,80,.12)}
+.mtitle{font-weight:800;text-shadow:0 3px 0 rgba(45,33,80,.25)}
+/* مرحلة خلصت */
+.lvbox{position:relative;overflow:hidden;border:6px solid #fff;background:linear-gradient(#fffdf5,#fff1c7);box-shadow:0 16px 0 rgba(45,33,80,.16)}
+.lvbox::before{content:"";position:absolute;left:50%;top:90px;width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(rgba(255,200,40,.22) 0 10deg,transparent 10deg 20deg);animation:spin 24s linear infinite;pointer-events:none}
+.lvbox > *{position:relative}
+.lvt{font-weight:800;color:#ff4f86}
+.lvbuddy{width:90px;margin-top:-20px}
 </style>
 </head>
 <body>
@@ -381,6 +495,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
 </div>
 
 <section id="home" class="screen on">
+  <div id="homeArt" style="position:absolute;inset:0;pointer-events:none"></div>
   <div class="sun"></div>
   <div class="rainbow"></div>
   <div class="cloud" style="top:8%;--d:46s;animation-delay:-10s">☁️</div>
@@ -396,6 +511,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
   <div class="z">
     <div class="mascot" id="mascot" role="button" aria-label="Bunny">🐰</div>
     <h1 class="hello" id="hello"></h1>
+    <div class="sub">Let's read together!</div>
     <div class="stars" id="homeStars">⭐ 0</div>
     <button class="big" id="start">Play ▶</button>
   </div>
@@ -405,6 +521,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
   <div class="wbg" id="wbg"></div>
   <button class="corner home-btn" data-home aria-label="Home">🏠</button>
   <div class="dots" id="dots"></div>
+  <div id="buddy"></div>
   <div class="card" id="card">
     <div class="tap" id="tapHint">👆 tap me</div>
     <div id="pic"><span id="picIn" role="button" aria-label="Picture"></span></div>
@@ -444,7 +561,7 @@ details summary{cursor:pointer;color:var(--soft);font-size:15px;padding:6px 0}
 
 <div id="lvdone">
   <div class="lvbox">
-    <div class="tro">🏆</div>
+    <div class="row" style="gap:4px;align-items:flex-end"><div class="tro">🏆</div><div class="lvbuddy" id="lvBuddy"></div></div>
     <div class="lvt">Level done!</div>
     <div class="lvn"><span id="lvIcon"></span> <span id="lvName"></span></div>
     <div class="lvs"><span>⭐</span><span>⭐</span><span>⭐</span></div>
@@ -547,6 +664,37 @@ const COLORS = ['#ff5a5f','#ff8e3c','#ffd93d','#6bcb77','#4d96ff','#a66cff'];
 const SPEEDS = {slow:{w:.7, s:.8, fb:.55}, slower:{w:.7, s:.72, fb:.4}, normal:{w:.85, s:.95, fb:.8}};
 
 const $ = id => document.getElementById(id);
+
+// ===== رسومات التطبيق (SVG) =====
+const BUNNY = cls => `<svg class="bunny ${cls || ''}" viewBox="0 0 200 232" aria-hidden="true"><g class="b-all">
+<g class="b-ear b-earL"><path d="M64 114C40 72 42 16 68 12C94 8 96 64 88 110Z" fill="#fff" stroke="#2d2150" stroke-width="6" stroke-linejoin="round"/><path d="M68 100C56 72 57 34 69 30C81 28 83 66 79 98Z" fill="#ffb7d0"/></g>
+<g class="b-ear b-earR"><path d="M136 114C160 72 158 16 132 12C106 8 104 64 112 110Z" fill="#fff" stroke="#2d2150" stroke-width="6" stroke-linejoin="round"/><path d="M132 100C144 72 143 34 131 30C119 28 117 66 121 98Z" fill="#ffb7d0"/></g>
+<ellipse cx="100" cy="198" rx="56" ry="30" fill="#fff" stroke="#2d2150" stroke-width="6"/><ellipse cx="100" cy="203" rx="28" ry="15" fill="#ffe3ee"/>
+<ellipse cx="42" cy="196" rx="16" ry="13" fill="#fff" stroke="#2d2150" stroke-width="6"/>
+<circle cx="100" cy="140" r="62" fill="#fff" stroke="#2d2150" stroke-width="6"/>
+<g class="b-eyes"><ellipse cx="76" cy="136" rx="9.5" ry="12.5" fill="#2d2150"/><ellipse cx="124" cy="136" rx="9.5" ry="12.5" fill="#2d2150"/><circle cx="79.5" cy="131" r="4" fill="#fff"/><circle cx="127.5" cy="131" r="4" fill="#fff"/></g>
+<ellipse cx="60" cy="160" rx="12" ry="8" fill="#ff9ec4" opacity=".85"/><ellipse cx="140" cy="160" rx="12" ry="8" fill="#ff9ec4" opacity=".85"/>
+<path d="M93 150Q100 157 107 150Q100 145 93 150Z" fill="#ff5d8f"/>
+<path d="M88 161Q94 171 100 161Q106 171 112 161" fill="none" stroke="#2d2150" stroke-width="5" stroke-linecap="round"/>
+<g class="b-paw"><ellipse cx="158" cy="196" rx="16" ry="13" fill="#fff" stroke="#2d2150" stroke-width="6"/></g>
+</g></svg>`;
+const CLOUD = '<svg viewBox="0 0 120 62" aria-hidden="true"><path d="M22 54Q2 54 5 39Q8 27 22 29Q24 10 44 12Q56 0 72 12Q92 6 96 24Q118 24 116 41Q114 54 98 54Z" fill="#fff"/></svg>';
+const HILLS = '<svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150Q240 50 480 130T960 110T1440 130V320H0Z" fill="#a6e98f"/><path d="M0 215Q320 110 660 195T1440 180V320H0Z" fill="#74d36b"/><path d="M0 268Q380 196 780 256T1440 246V320H0Z" fill="#4dbf5c"/></svg>';
+const ICON = {
+  speaker:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h4l5-4.2v14.4l-5-4.2h-4z" fill="currentColor"/><path d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h13M12.5 5.5L19 12l-6.5 6.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  skip:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5l8 6.5-8 6.5zM12 5.5l8 6.5-8 6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M8.5 21h7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2L12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5l-6-2.5-6 2.5z" fill="currentColor"/><path d="M9 3.5v14.5M15 6v14.5" stroke="#fff" stroke-width="1.6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.8" fill="currentColor"/><circle cx="9.5" cy="17" r="2.8" fill="currentColor"/></svg>'
+};
+const PASTEL = ['#ffe58a','#ffc9de','#c9f2ff','#cff7c6','#e6d6ff','#ffd8b5'];
+function sceneArt(n){
+  let h = '<div class="sky"></div>';
+  [[8, 160, 52, -10],[22, 110, 40, -28],[4, 90, 64, -44],[30, 130, 58, -5]].slice(0, n || 4).forEach(([t, w, d, dl]) => { h += `<div class="cl" style="top:${t}%;--w:${w}px;--d:${d}s;animation-delay:${dl}s">${CLOUD}</div>` });
+  return h + HILLS;
+}
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const store = {
   get(k, d){ try{ const v = localStorage.getItem('sw.'+k); return v ? JSON.parse(v) : d }catch(e){ return d } },
@@ -610,7 +758,7 @@ function renderMap(){
     const n = itemsOf(lv).length, prog = cur && !done && P.i ? ` · ${P.i}/${n}` : '';
     h += `<div class="stop"><span class="dec" style="left:${x > 50 ? 8 : x < 50 ? 82 : (i % 8 < 4 ? 10 : 80)}%">${DEC[i % DEC.length]}</span>` +
       `<button class="node${done ? ' done' : ''}${open ? '' : ' lock'}${cur ? ' cur' : ''}" data-id="${lv.id}" data-i="${i}" style="--x:${x}%;--c:${RAINBOW[i % RAINBOW.length]}" aria-label="${esc(lv.name)}">` +
-      `${cur ? '<span class="me">🐰</span>' : ''}<span class="ic">${open ? lv.icon : '🔒'}</span><span class="num">${done ? '⭐' : i + 1}</span></button>` +
+      `${cur ? '<span class="me">' + BUNNY('waving') + '</span>' : ''}<span class="ic">${open ? lv.icon : '🔒'}</span><span class="num">${done ? '⭐' : i + 1}</span></button>` +
       `<div class="lbl" style="--x:${x}%">${esc(lv.name)}${prog}</div></div>`;
   });
   h += `<div class="stop"><div class="castle">🏰</div><div class="lbl" style="--x:50%">The end! 🎉</div></div>`;
@@ -717,7 +865,22 @@ function activeWords(){ return allWords().filter(x => !hidden.includes(keyOf(x.w
 function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 function updStars(){ $('homeStars').textContent = '⭐ ' + P.stars; const m = $('mapStars'); if (m) m.textContent = '⭐ ' + P.stars; }
 updStars();
-$('hello').innerHTML = ('Hi ' + KID + '!').split('').map((c, i) => c === ' ' ? '<span>&nbsp;</span>' : `<span style="color:${COLORS[i % COLORS.length]};animation-delay:${i*.09}s">${esc(c)}</span>`).join('') + '<span class="wave">👋</span>';
+// ===== تركيب الرسومات =====
+$('homeArt').innerHTML = sceneArt(4) + '<div class="sunwrap"><div class="rays"></div><div class="sunball"></div></div>' +
+  [[8, 13, 0, '#ff5d8f'], [82, 16, -6, '#3f8cff'], [66, 19, -11, '#ffb020'], [22, 22, -15, '#9a6bff'], [46, 25, -19, '#20c39a']].map(([l, d, dl, c]) => `<div class="hb" style="left:${l}%;animation-duration:${d}s;animation-delay:${dl}s"><div class="balloon" style="--c:${c}"></div></div>`).join('');
+$('mascot').innerHTML = BUNNY('waving');
+$('buddy').innerHTML = BUNNY('');
+$('lvBuddy').innerHTML = BUNNY('waving');
+$('hear').innerHTML = ICON.speaker; $('ready').innerHTML = ICON.arrow; $('mic').innerHTML = ICON.mic; $('skip').innerHTML = ICON.skip;
+document.querySelectorAll('[data-home]').forEach(b => { b.innerHTML = ICON.map; b.setAttribute('aria-label', 'Map') });
+$('mapHome').innerHTML = ICON.home; $('openPanel').innerHTML = ICON.gear;
+function buddy(state, ms){
+  const b = document.querySelector('#buddy .bunny'); if (!b) return;
+  b.classList.remove('happy', 'sad', 'think', 'waving'); void b.getBoundingClientRect();
+  if (state) b.classList.add(state);
+  clearTimeout(buddy.t); if (ms) buddy.t = setTimeout(() => b.classList.remove(state), ms);
+}
+$('hello').innerHTML = ('Hi ' + KID + '!').split('').map((c, i) => c === ' ' ? '<span>&nbsp;</span>' : `<span style="color:${COLORS[i % COLORS.length]};animation-delay:${i*.09}s">${esc(c)}</span>`).join('') + '<span class="hand">👋</span>';
 document.title = KID + "'s sight words";
 
 // ===== الخدمات =====
@@ -925,12 +1088,9 @@ function lightLetters(ms){
 function wordBg(item){
   const bg = $('wbg'), seg = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(item.pic)].map(x => x.segment) : [item.pic];
   const extra = ['✨','⭐','💖','🌈','🫧','🌟'];
-  let h = '';
-  for (let i = 0; i < 6; i++){
-    const sz = 120 + Math.random()*180;
-    h += `<div class="blob" style="left:${Math.random()*90 - 10}%;top:${Math.random()*90 - 10}%;width:${sz}px;height:${sz}px;background:${RAINBOW[i % RAINBOW.length]};--d:${6 + Math.random()*6}s;--x:${(Math.random()*120 - 60)|0}px;--y:${(Math.random()*120 - 60)|0}px"></div>`;
-  }
-  for (let i = 0; i < 14; i++){
+  let h = sceneArt(3);
+  $('pic').style.setProperty('--stage', PASTEL[Math.floor(Math.random()*PASTEL.length)]);
+  for (let i = 0; i < 10; i++){
     const e = i % 2 ? pick(seg) : pick(extra);
     h += `<div class="fl" style="left:${Math.random()*95}%;font-size:${26 + Math.random()*30}px;--d:${9 + Math.random()*9}s;--o:${(.45 + Math.random()*.4).toFixed(2)};animation-delay:${-Math.random()*16}s"><i style="animation-delay:${-Math.random()*2}s">${esc(e)}</i></div>`;
   }
@@ -1045,7 +1205,7 @@ function openWord(){
 
 // لمس الصورة: تعمل معنى الكلمة + نجوم + تنطقها
 function act(){
-  const pi = $('picIn');
+  const pi = $('picIn'); buddy('happy', 1000);
   stopVoice();
   pi.className = ''; void pi.offsetWidth; pi.className = 'x-' + (cur.a || 'bounce');
   beep(700, .1, 'triangle'); setTimeout(() => beep(990, .12, 'triangle'), 90);
@@ -1111,7 +1271,7 @@ function listen(){
   if (!dict || listening || step !== 'say') return;
   stopVoice();
   $('heard').textContent = '';
-  $('msg').textContent = "I'm listening… 👂";
+  $('msg').textContent = "I'm listening… 👂"; buddy('think', 5000);
   onIdle = wrong;
   dict.start().catch(e => {
     onIdle = null;
@@ -1126,7 +1286,7 @@ function heard(text){
   if (matches(text, cur)){ onIdle = null; dict.stop().catch(()=>{}); right() }
 }
 async function wrong(){
-  tries++;
+  tries++; buddy('sad', 1600);
   $('msg').textContent = tries >= 3 ? 'Almost! Listen and say it with me 💛' : 'Try again! 💪';
   await say(tries >= 3 ? 'Almost! Listen.' : 'Try again.', 's');
   if (step === 'say') sayWord(tries >= 2);
@@ -1136,7 +1296,7 @@ function right(){
   step = 'done';
   P.stars++; saveP(); updStars();
   $('msg').textContent = 'Yay! Great job! 🎉';
-  cheer(); confetti();
+  cheer(); confetti(); buddy('happy', 1800);
   say('Yay! Great job, ' + KID_SAY + '!', 'fast');
   setTimeout(startGame, 1800);
 }
